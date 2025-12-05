@@ -1,0 +1,53 @@
+body {
+    background-color: white;
+    /* Your requested white background */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.black-shimmer {
+    /* 1. Font Settings */
+    font-family: 'Calibri', sans-serif;
+    font-size: 48px;
+    /* Large for H1 */
+    font-weight: normal;
+    /* Normal weight as requested */
+
+    /* 2. The Gradient: Black -> Grey -> Black */
+    /* We use #999 (Grey) for the shine. If we used White, the text would vanish. */
+    background: linear-gradient(to right,
+            #000 20%,
+            #999 50%,
+            #000 80%);
+
+    /* 3. Size the background so it can move */
+    background-size: 200% auto;
+
+    /* 4. Clip the background to the text */
+    color: #000;
+    /* Fallback for old browsers */
+    background-clip: text;
+    -webkit-background-clip: text;
+    /* Required for Chrome/Safari */
+
+    /* 5. Make the text transparent so the gradient shows through */
+    -webkit-text-fill-color: transparent;
+
+    /* 6. The Animation */
+    animation: shine 3s linear infinite;
+}
+
+/* Adjust font size for the paragraph tag */
+p.black-shimmer {
+    font-size: 20px;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}

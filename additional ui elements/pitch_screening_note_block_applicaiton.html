@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Deck Q&A Card</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- RESET & BODY --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            color: #18181b;
+        }
+
+        /* --- CARD CONTAINER --- */
+        .card {
+            position: relative;
+            /* Contracted Size */
+            width: 420px;
+            height: 340px;
+            background-color: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            /* Indicates card is clickable to expand */
+
+            opacity: 0;
+            animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            transform: translateY(20px);
+        }
+
+        .card:hover {
+            border-color: #d4d4d8;
+            box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Expanded State Dimensions */
+        .card.is-expanded {
+            height: 700px;
+            width: 600px;
+            cursor: default;
+        }
+
+        /* --- GRADIENT EFFECTS --- */
+        .glow-rays {
+            position: absolute;
+            z-index: 1;
+            top: -140px;
+            left: 50%;
+            width: 600px;
+            height: 400px;
+            background: conic-gradient(from 180deg at 50% 50%,
+                    #ffffff 120deg,
+                    #ecfccb 140deg,
+                    #bef264 160deg,
+                    #84cc16 180deg,
+                    #bef264 200deg,
+                    #ecfccb 220deg,
+                    #ffffff 240deg);
+            filter: blur(60px);
+            pointer-events: none;
+            transform-origin: 50% 50%;
+            animation: deep-breathe 7s ease-in-out infinite alternate;
+        }
+
+        .glow-top {
+            position: absolute;
+            z-index: 2;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(132, 204, 22, 0.3) 0%, transparent 70%);
+            filter: blur(45px);
+            pointer-events: none;
+            animation: deep-breathe-opacity 7s ease-in-out infinite alternate;
+        }
+
+        /* --- CONTENT WRAPPER --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            padding: 32px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- VIEW 1: CONTRACTED --- */
+        #contracted-view {
+            transition: opacity 0.3s ease;
+            opacity: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-group {
+            flex-shrink: 0;
+            margin-bottom: 16px;
+        }
+
+        .company-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #65a30d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .main-heading {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a2e05;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+
+        /* SCROLLABLE LIST (Contracted) */
+        #contracted-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+            /* Fade mask at bottom */
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+        #contracted-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #contracted-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #contracted-list::-webkit-scrollbar-thumb {
+            background: #d4d4d8;
+            border-radius: 10px;
+        }
+
+        .preview-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #52525b;
+            padding: 12px 0;
+            border-bottom: 1px solid #f4f4f5;
+            display: flex;
+            align-items: center;
+            /* NO HOVER EFFECT as requested */
+        }
+
+        .preview-title::before {
+            content: "•";
+            color: #84cc16;
+            margin-right: 10px;
+            font-size: 20px;
+            line-height: 0;
+        }
+
+        /* --- VIEW 2: EXPANDED LIST --- */
+        #expanded-view {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease 0.2s;
+        }
+
+        .scroll-area {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 12px;
+            margin-top: 8px;
+            padding-bottom: 20px;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .scroll-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: #d4d4d8;
+            border-radius: 10px;
+        }
+
+        .qa-block {
+            margin-bottom: 24px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid #f4f4f5;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .qa-block:hover {
+            background: #fbfbfa;
+            border-color: #d4d4d8;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transform: translateY(-2px);
+        }
+
+        /* --- VIEW 3: FOCUSED --- */
+        #focused-view {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-nav {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            width: fit-content;
+            color: #65a30d;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .back-nav:hover {
+            color: #365314;
+        }
+
+        .back-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 6px;
+            stroke: currentColor;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .question-text {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a2e05;
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }
+
+        /* Clamped Answer (4 lines) */
+        .answer-clamp {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: #4b5563;
+            line-height: 1.6;
+            margin: 0 0 12px 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Full Answer */
+        .answer-full {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #3f3f46;
+            line-height: 1.8;
+            margin: 0 0 20px 0;
+        }
+
+        .metadata-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #a1a1aa;
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        .confidence-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .conf-high {
+            background-color: #f7fee7;
+            color: #365314;
+            border: 1px solid #d9f99d;
+        }
+
+        .conf-med {
+            background-color: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .conf-low {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .citation-tag {
+            background: #f4f4f5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #52525b;
+        }
+
+        /* Search Icon */
+        .search-icon {
+            width: 18px;
+            height: 18px;
+            margin-left: auto;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Close Button */
+        .close-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            border: 1px solid #e4e4e7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s;
+        }
+
+        .card.is-expanded .close-btn {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .close-btn:hover {
+            background: #f4f4f5;
+            transform: rotate(90deg);
+        }
+
+        .close-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: #52525b;
+        }
+
+        /* Animations */
+        @keyframes deep-breathe {
+            0% {
+                transform: translateX(-50%) scale(1.0);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateX(-50%) scale(1.6);
+                opacity: 0.95;
+            }
+        }
+
+        @keyframes deep-breathe-opacity {
+            0% {
+                opacity: 0.4;
+            }
+
+            100% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes floatUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="mainCard">
+        <div class="glow-rays"></div>
+        <div class="glow-top"></div>
+
+        <button class="close-btn" id="closeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="content-wrapper">
+            <!-- 1. Contracted View (Scrollable) -->
+            <div id="contracted-view">
+                <div class="header-group">
+                    <div class="company-tag" id="companyNameTag">Loading...</div>
+                    <div class="main-heading">Pitch Screening</div>
+                </div>
+                <div id="contracted-list"></div>
+            </div>
+
+            <!-- 2. Expanded List View -->
+            <div id="expanded-view">
+                <div class="header-group">
+                    <div class="company-tag" id="companyNameExpanded">Details</div>
+                    <div class="main-heading">Analysis Results</div>
+                </div>
+                <div class="scroll-area" id="expanded-list"></div>
+            </div>
+
+            <!-- 3. Focused View -->
+            <div id="focused-view">
+                <div class="back-nav" id="backToGridBtn">
+                    <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Back to results
+                </div>
+                <div class="scroll-area" id="focused-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- THE FULL JSON DATA ---
+        const apiResponse = {
+            "status": "success",
+            "data": {
+                "_id": "22a1e94b-0a24-497b-879e-afa62eddd6bf",
+                "companyName": "neweer",
+                "industry": "Web",
+                "location": "Dubai, UAE",
+                "pitchScreeningQnA": {
+                    "What is the company value proposition?": {
+                        "answer": "Airbnb operates a two-sided marketplace that allows property hosts to generate income from underutilized rooms or homes. For guests, it provides affordable, location-diverse, and authentic lodging, replacing high-priced and low-availability hotel inventory. The platform's initial traction came from solving overflow lodging demand during peak events in major cities, scaling supply without owning real estate.",
+                        "confidence": 1.0,
+                        "citations": ["csv_row_0:Short Introduction", "rag:d13afac6"],
+                        "search_used": true
+                    },
+                    "What problem does this product solve?": {
+                        "answer": "The product solves the dual problems of insufficient, high-priced hotel lodging for travelers and underutilized, non-income-generating space for property owners. It specifically addresses the lack of affordable, local accommodation options, especially during peak demand events in urban markets.",
+                        "confidence": 1.0,
+                        "citations": ["rag:498ef045", "csv_row_0:Problem"],
+                        "search_used": false
+                    },
+                    "Who are the target customers?": {
+                        "answer": "The target customers are travelers seeking affordable, location-diverse, and authentic accommodations as an alternative to hotels. Initially, the company focused on travelers in major urban markets, particularly during peak events, conferences, and seasonal spikes when traditional hotel inventory is constrained.",
+                        "confidence": 1.0,
+                        "citations": ["rag:2040d0a6"],
+                        "search_used": false
+                    },
+                    "What is the total addressable market (TAM)?": {
+                        "answer": "Based on the evidence, the total addressable market consists of underutilized housing supply, such as spare rooms, apartments, and homes. The initial market focus is on urban areas where hotel capacity is constrained. The provided sources do not contain a specific monetary value.",
+                        "confidence": 1.0,
+                        "citations": ["rag:web_05d83356"],
+                        "search_used": false
+                    },
+                    "Who are the main competitors?": {
+                        "answer": "Based on the evidence, Airbnb's main competitors are traditional accommodation providers and online travel agents. The company's business model is designed to directly replace high-priced, low-availability hotel inventory. This positions hotels and other traditional lodging options as a key competitive group.",
+                        "confidence": 1.0,
+                        "citations": ["rag:web_db909e8b"],
+                        "search_used": false
+                    },
+                    "What is the competitive advantage or moat?": {
+                        "answer": "The company's primary competitive advantage is its two-sided network effect, where a growing supply of hosts attracts more guests. This is reinforced by an asset-light business model that allows the company to scale its supply of accommodations globally without the capital-intensive cost of owning real estate.",
+                        "confidence": 1.0,
+                        "citations": ["web_7c770d68"],
+                        "search_used": false
+                    },
+                }
+            }
+        };
+
+        // --- DOM ELEMENTS ---
+        const card = document.getElementById('mainCard');
+        const closeBtn = document.getElementById('closeBtn');
+        const backToGridBtn = document.getElementById('backToGridBtn');
+
+        const contractedView = document.getElementById('contracted-view');
+        const contractedList = document.getElementById('contracted-list');
+        const companyNameTag = document.getElementById('companyNameTag');
+        const companyNameExpanded = document.getElementById('companyNameExpanded');
+
+        const expandedView = document.getElementById('expanded-view');
+        const expandedList = document.getElementById('expanded-list');
+
+        const focusedView = document.getElementById('focused-view');
+        const focusedContent = document.getElementById('focused-content');
+
+        // --- HELPER FUNCTIONS ---
+        function formatConfidence(val) {
+            const percentage = Math.round(val * 100);
+            let cssClass = percentage >= 90 ? "conf-high" : (percentage >= 70 ? "conf-med" : "conf-low");
+            return { text: `${percentage}%`, css: cssClass };
+        }
+
+        // --- RENDER LOGIC ---
+        function initCard(json) {
+            // 1. Get Core Data from New JSON Structure
+            const coreData = json.data;
+            const qnaData = coreData.pitchScreeningQnA;
+
+            // Set Headers
+            companyNameTag.textContent = coreData.companyName + " (" + coreData.industry + ")";
+            companyNameExpanded.textContent = coreData.companyName + " Analysis";
+
+            // Clear Lists
+            contractedList.innerHTML = '';
+            expandedList.innerHTML = '';
+
+            // Iterate over the QnA Dictionary
+            const entries = Object.entries(qnaData);
+
+            entries.forEach(([question, details]) => {
+
+                // --- CONTRACTED ITEM ---
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'preview-title';
+                // Truncate
+                titleDiv.textContent = question.length > 38 ? question.substring(0, 38) + "..." : question;
+                contractedList.appendChild(titleDiv);
+
+                // --- EXPANDED ITEM ---
+                const confData = formatConfidence(details.confidence);
+                const citationCount = details.citations ? details.citations.length : 0;
+                // Green if true, Grey if false
+                const searchStroke = details.search_used ? "#65a30d" : "#d4d4d8";
+
+                const block = document.createElement('div');
+                block.className = 'qa-block';
+
+                block.innerHTML = `
+                    <div class="question-text">${question}</div>
+                    <div class="answer-clamp">${details.answer}</div>
+                    <div class="metadata-row">
+                        <span class="confidence-badge ${confData.css}">${confData.text} Confidence</span>
+                        <span class="citation-tag">${citationCount} Citations</span>
+                        
+                        <!-- Search Icon -->
+                        <svg class="search-icon" style="stroke: ${searchStroke};" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                `;
+
+                // Click to Focused View
+                block.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openFocusedView(question, details);
+                });
+
+                expandedList.appendChild(block);
+            });
+        }
+
+        // --- FOCUSED VIEW LOGIC ---
+        function openFocusedView(question, details) {
+            const confData = formatConfidence(details.confidence);
+            const citationCount = details.citations ? details.citations.length : 0;
+            const searchStroke = details.search_used ? "#65a30d" : "#d4d4d8";
+
+            focusedContent.innerHTML = `
+                <div class="question-text" style="font-size:24px; margin-bottom:20px;">${question}</div>
+                <div class="answer-full">${details.answer}</div>
+                
+                <div style="margin-top:30px; border-top:1px solid #e4e4e7; padding-top:15px;">
+                    <div class="metadata-row">
+                        <span class="confidence-badge ${confData.css}">${confData.text} Score</span>
+                        <span class="citation-tag">${citationCount} Citations Used</span>
+                        
+                        <svg class="search-icon" style="stroke: ${searchStroke};" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                </div>
+            `;
+
+            expandedView.style.opacity = '0';
+            setTimeout(() => {
+                expandedView.style.display = 'none';
+                focusedView.style.display = 'flex';
+                requestAnimationFrame(() => focusedView.style.opacity = '1');
+            }, 300);
+        }
+
+        function closeFocusedView() {
+            focusedView.style.opacity = '0';
+            setTimeout(() => {
+                focusedView.style.display = 'none';
+                expandedView.style.display = 'flex';
+                requestAnimationFrame(() => expandedView.style.opacity = '1');
+            }, 300);
+        }
+
+        // --- GENERAL INTERACTIONS ---
+        function expandCard() {
+            if (card.classList.contains('is-expanded')) return;
+            card.classList.add('is-expanded');
+            contractedView.style.opacity = '0';
+            setTimeout(() => {
+                contractedView.style.display = 'none';
+                expandedView.style.display = 'flex';
+                requestAnimationFrame(() => expandedView.style.opacity = '1');
+            }, 300);
+        }
+
+        function collapseCard(e) {
+            e.stopPropagation();
+            expandedView.style.opacity = '0';
+            focusedView.style.opacity = '0';
+            card.classList.remove('is-expanded');
+
+            setTimeout(() => {
+                expandedView.style.display = 'none';
+                focusedView.style.display = 'none';
+                contractedView.style.display = 'flex';
+                requestAnimationFrame(() => contractedView.style.opacity = '1');
+            }, 300);
+        }
+
+        // Initialize with the Data
+        initCard(apiResponse);
+
+        // Events
+        card.addEventListener('click', expandCard);
+        closeBtn.addEventListener('click', collapseCard);
+        backToGridBtn.addEventListener('click', closeFocusedView);
+
+    </script>
+</body>
+
+</html>

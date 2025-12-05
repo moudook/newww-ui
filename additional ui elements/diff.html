@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diff Editor</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Component Styles -->
+    <link rel="stylesheet" href="components/diff.css">
+
+</head>
+
+<body>
+
+    <div class="diff-card" id="mainCard">
+        <!-- Modern Header -->
+        <div class="card-header">
+            <div class="header-top">
+                <span class="header-title" id="fileName">Review Changes</span>
+            </div>
+
+            <!-- Progress Bar Logic -->
+            <div class="progress-container" style="-webkit-app-region: no-drag;">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span style="color:var(--text-primary); font-weight:600;">File <span
+                            id="currentPair">1</span></span>
+                    <span>Total <span id="totalPairs">1</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div id="loader" class="loading-overlay">
+            <div class="youtube-loader"></div>
+        </div>
+
+        <!-- Error overlay -->
+        <div id="errorOverlay" class="error-overlay" style="display:none;">
+            <div class="msg">
+                <div id="errorMessage" style="font-size:15px; font-weight:600; margin-bottom:4px;">Connection Failed
+                </div>
+                <div style="font-size:13px; opacity:0.8;">Please check your connection and try again.</div>
+                <button class="retry" id="retryBtn">Retry</button>
+            </div>
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="editor-body">
+            <div class="pane left" id="leftPane"></div>
+            <div class="pane right" id="rightPane"></div>
+        </div>
+
+        <!-- Centered Floating Buttons -->
+        <div class="floating-actions" style="-webkit-app-region: no-drag;">
+            <!-- Reject (Red Theme) -->
+            <button class="action-btn btn-reject" onclick="handleAction('reject')" aria-label="Reject"
+                title="Reject Change">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <!-- Accept (Blue Theme) -->
+            <button class="action-btn btn-accept" onclick="handleAction('accept')" aria-label="Accept"
+                title="Accept Change">
+                <i class="fa-solid fa-check"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Component Scripts -->
+    <script src="components/diff.js"></script>
+
+</body>
+
+</html>

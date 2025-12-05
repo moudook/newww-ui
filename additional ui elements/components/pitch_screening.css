@@ -1,0 +1,345 @@
+:root {
+    /* Fibonacci / Golden Ratio Spacing */
+    --space-3: 21px;
+    --space-4: 34px;
+
+    --radius-lg: 21px;
+    --width-card: 600px;
+
+    --c-bg: #F9FAFB;
+    --c-text-main: #111827;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    /* CHANGED: Open Sans Font */
+    font-family: 'Open Sans', sans-serif;
+    background: none;
+    color: var(--c-text-main);
+    height: 100%;
+    /* Changed from 100dvh to 100vh for better compatibility */
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Header --- */
+/* --- Header --- */
+.header {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    padding: var(--space-4) 20px;
+    text-align: center;
+    z-index: 20;
+    background: transparent;
+}
+
+.header h1 {
+    /* CHANGED: Open Sans Font */
+    font-family: 'Open Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    pointer-events: auto;
+    /* Ensures title is still selectable */
+}
+
+/* --- Scrollable List --- */
+.question-list-wrapper {
+    position: relative;
+    flex-grow: 1;
+    /* IMPORTANT: min-height: 0 is required for flex child scrolling to work correctly */
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    scroll-behavior: smooth;
+
+    /* Custom Scrollbar for Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #D1D5DB transparent;
+}
+
+/* Custom Scrollbar for Webkit (Chrome, Safari, Edge) */
+.question-list-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.question-list-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.question-list-wrapper::-webkit-scrollbar-thumb {
+    background-color: #D1D5DB;
+    border-radius: 4px;
+}
+
+.question-list-wrapper::-webkit-scrollbar-thumb:hover {
+    background-color: #9CA3AF;
+}
+
+.content-container {
+    width: 100%;
+    max-width: var(--width-card);
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    justify-content: flex-end;
+    /* Keeps items at bottom */
+}
+
+/* --- Card Design --- */
+.question-card {
+    position: relative;
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 21px 28px;
+    box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--glow-color) 30%, transparent),
+        0 4px 10px -5px color-mix(in srgb, var(--glow-color) 30%, transparent);
+    border: 1px solid rgba(255, 255, 255, 1);
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center bottom;
+    flex-shrink: 0;
+
+    /* Gradient Overflow Fix */
+    overflow: hidden;
+}
+
+.question-card:hover {
+    box-shadow: 0 20px 35px -5px color-mix(in srgb, var(--glow-color) 40%, transparent),
+        0 10px 15px -5px color-mix(in srgb, var(--glow-color) 40%, transparent);
+    transform: translateY(-2px);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* The Glow */
+.question-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 40px;
+    background: var(--glow-color);
+    filter: blur(40px);
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.q-label {
+    /* CHANGED: Open Sans Font */
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #9CA3AF;
+    letter-spacing: 0.05em;
+    user-select: none;
+}
+
+.q-text {
+    font-size: 16px;
+    color: #374151;
+    line-height: 1.6;
+    /* Slightly looser line-height for Open Sans */
+    outline: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    word-break: break-word;
+}
+
+.q-text:focus {
+    color: #111827;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.action-btn {
+    color: #E5E7EB;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.action-btn:hover {
+    background-color: #FEF2F2;
+    color: #EF4444;
+}
+
+/* --- Input Area --- */
+.input-area {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+    background: transparent;
+    bottom: auto;
+    left: auto;
+    transform: none;
+}
+
+.input-wrapper {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 60px;
+    padding: 6px;
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    max-width: var(--width-card);
+    cursor: text;
+    /* Indicates the whole area is clickable */
+}
+
+.input-wrapper:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.15);
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 14px 24px;
+    font-size: 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--c-text-main);
+    /* CHANGED: Open Sans Font */
+    font-family: 'Open Sans', sans-serif;
+    min-width: 0;
+}
+
+input[type="text"]::placeholder {
+    color: #9CA3AF;
+}
+
+.enter-indicator {
+    width: 44px;
+    height: 44px;
+    background-color: var(--c-text-main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.enter-indicator:hover {
+    background-color: #000;
+}
+
+.enter-indicator:active {
+    transform: scale(0.92);
+}
+
+.enter-indicator:focus-visible,
+.action-btn:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #9CA3AF;
+    font-size: 14px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-4px);
+    }
+
+    40% {
+        transform: translateX(4px);
+    }
+
+    60% {
+        transform: translateX(-2px);
+    }
+
+    80% {
+        transform: translateX(2px);
+    }
+}
+
+.input-error {
+    border: 1px solid #FCA5A5;
+    animation: shake 0.4s ease-in-out;
+}

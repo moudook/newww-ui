@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes</title>
+    <!-- Component Styles -->
+    <link rel="stylesheet" href="components/editable_note_block.css">
+
+</head>
+
+<body>
+
+    <div class="card" id="notesCard">
+        <!-- Visual Effects -->
+        <div class="glow-rays"></div>
+        <div class="glow-top"></div>
+
+        <!-- The Content -->
+        <div class="card-content">
+            <div class="title-row">
+                <h2>Notes</h2>
+                <button type="button" class="save-btn" aria-label="Save">
+                    <svg class="check-icon" viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="notes-body">
+                <textarea class="custom-textarea" placeholder="Write your notes here..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Component Scripts -->
+    <script src="components/editable_note_block.js"></script>
+
+</body>
+
+</html>

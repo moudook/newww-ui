@@ -1,0 +1,100 @@
+/* 
+   ----------------------------------------------------------
+   INSTRUCTIONS TO APPLY:
+   
+   1. HTML STRUCTURE:
+      Inside your main card or section container, add these two empty divs 
+      before your content:
+      
+      <div class="card-container">
+          <div class="glow-rays"></div> <!-- The beams -->
+          <div class="glow-spot"></div> <!-- The top brightness -->
+          <!-- Your content goes here -->
+      </div>
+
+   2. PARENT CONTAINER:
+      Ensure your parent container (e.g., .card-container) has:
+      - position: relative;
+      - overflow: hidden; (To clip the blur edges)
+   ----------------------------------------------------------
+*/
+
+/* 1. The Moving Light Beams */
+.glow-rays {
+    position: absolute;
+    z-index: 1;
+    top: -140px;
+    /* Adjust this to move the source higher/lower */
+    left: 50%;
+    width: 600px;
+    /* Width of the light fan */
+    height: 400px;
+
+    /* The Gradient: Starts White -> Fades to Lime -> Vivid Green Center */
+    background: conic-gradient(from 180deg at 50% 50%,
+            #ffffff 120deg,
+            #ecfccb 140deg,
+            #bef264 160deg,
+            #84cc16 180deg,
+            /* Center Beam */
+            #bef264 200deg,
+            #ecfccb 220deg,
+            #ffffff 240deg);
+
+    /* Softens the hard edges of the conic gradient */
+    filter: blur(55px);
+
+    /* Center the transformation point */
+    transform-origin: 50% 50%;
+
+    /* The Breathing Animation: 6s cycle */
+    animation: deep-breathe 6s ease-in-out infinite alternate;
+    pointer-events: none;
+    /* Allows clicks to pass through to content */
+}
+
+/* 2. The Central Hotspot (Optional, adds depth) */
+.glow-spot {
+    position: absolute;
+    z-index: 2;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 150px;
+
+    /* Simple radial glow for the core light source */
+    background: radial-gradient(circle, rgba(132, 204, 22, 0.4) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+
+    /* Syncs opacity with the breathing rays */
+    animation: deep-breathe-opacity 6s ease-in-out infinite alternate;
+}
+
+/* 3. The Animations */
+
+/* Expands the rays (Inhale) and Shrinks them (Exhale) */
+@keyframes deep-breathe {
+    0% {
+        transform: translateX(-50%) scale(1.0);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1.6);
+        /* Grows 60% larger */
+        opacity: 0.95;
+    }
+}
+
+/* Syncs the brightness of the center spot */
+@keyframes deep-breathe-opacity {
+    0% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+}

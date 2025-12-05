@@ -1,0 +1,623 @@
+:root {
+    /* Palette based on Reference Image */
+    --bg-body: #F9FAFB;
+    --bg-card: #FFFFFF;
+    --border-subtle: #F3F4F6;
+    --border-focus: #E5E7EB;
+
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+
+    /* Diff Colors - Soft Pastel Style */
+    /* Red (Deep-tech style) */
+    --del-bg: #FEF2F2;
+    --del-border: #FCA5A5;
+    --del-text: #B91C1C;
+
+    /* Green (D2C style) */
+    --add-bg: #ECFDF5;
+    --add-border: #6EE7B7;
+    --add-text: #047857;
+
+    /* Button Colors (Tag Style) */
+    /* Blue (Custom style) */
+    --btn-accept-bg: #EFF6FF;
+    --btn-accept-text: #2563EB;
+    --btn-accept-border: #BFDBFE;
+
+    /* Red (Deep-tech style for Reject) */
+    --btn-reject-bg: #FEF2F2;
+    --btn-reject-text: #DC2626;
+    --btn-reject-border: #FECACA;
+}
+
+* {
+    box-sizing: border-box;
+    outline: none;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    background-color: transparent;
+    /* Electron transparency */
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Main Card Container --- */
+.diff-card {
+    background: var(--bg-card);
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    min-width: 500px;
+
+    /* Modern aesthetics */
+    border-radius: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    border: 1px solid var(--border-focus);
+
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    /* Clips children to rounded corners */
+    resize: both;
+}
+
+/* --- Header --- */
+.card-header {
+    padding: 20px 24px 16px 24px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+    -webkit-app-region: drag;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+/* Progress Bar Container */
+.progress-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background-color: #F3F4F6;
+    border-radius: 10px;
+    overflow: hidden;
+    -webkit-app-region: no-drag;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #3B82F6;
+    /* The blue from the reference */
+    width: 0%;
+    /* JS will update this */
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* --- Editor Body --- */
+.editor-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    background-color: #fff;
+}
+
+.pane {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 90px;
+    /* Space for floating buttons */
+    padding-top: 16px;
+}
+
+.pane.left {
+    border-right: 1px solid var(--border-subtle);
+}
+
+/* Scrollbar Styling - Minimalist */
+.pane::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.pane::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pane::-webkit-scrollbar-thumb {
+    background: #E5E7EB;
+    border-radius: 3px;
+}
+
+.pane::-webkit-scrollbar-thumb:hover {
+    background: #D1D5DB;
+}
+
+/* --- Code Rows --- */
+.code-row {
+    display: flex;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 22px;
+    /* Slightly tighter */
+    min-height: 22px;
+}
+
+.line-num {
+    width: 50px;
+    text-align: right;
+    padding-right: 16px;
+    color: #D1D5DB;
+    /* Very subtle line numbers */
+    user-select: none;
+    font-size: 11px;
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+    /* Cleaner numbers */
+    font-variant-numeric: tabular-nums;
+}
+
+.line-content {
+    flex-grow: 1;
+    padding-left: 8px;
+    padding-right: 12px;
+    white-space: pre-wrap;
+    color: var(--text-primary);
+    word-break: break-all;
+    border-left: 2px solid transparent;
+    /* Placeholder for status bar */
+}
+
+/* Diff Styles */
+.code-row.deletion {
+    background-color: var(--del-bg);
+}
+
+.code-row.deletion .line-content {
+    color: var(--del-text);
+    border-left-color: var(--del-border);
+}
+
+.code-row.addition {
+    background-color: var(--add-bg);
+}
+
+.code-row.addition .line-content {
+    color: var(--add-text);
+    border-left-color: var(--add-border);
+}
+
+.code-row.spacer {
+    /* Striped pattern for empty space */
+    background-image: repeating-linear-gradient(-45deg,
+            #FAFAFA,
+            #FAFAFA 4px,
+            #F3F4F6 4px,
+            #F3F4F6 8px);
+}
+
+/* --- Floating Actions (Styled like tags) --- */
+.floating-actions {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+    pointer-events: none;
+    padding: 8px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.action-btn {
+    pointer-events: auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    /* Circle shape */
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: white;
+}
+
+/* Reject: Red Theme (Deep-tech) */
+.btn-reject {
+    background-color: var(--btn-reject-bg);
+    color: var(--btn-reject-text);
+    border-color: var(--btn-reject-border);
+}
+
+.btn-reject:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+    background-color: #FEE2E2;
+}
+
+/* Accept: Blue Theme (Custom) */
+.btn-accept {
+    background-color: var(--btn-accept-bg);
+    color: var(--btn-accept-text);
+    border-color: var(--btn-accept-border);
+}
+
+.btn-accept:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    background-color: #DBEAFE;
+}
+
+/* --- Overlay States --- */
+.loading-overlay {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.youtube-loader {
+    position: relative;
+    width: 200px;
+    height: 4px;
+    background-color: #E5E7EB;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.youtube-loader::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    background-color: #3B82F6;
+    border-radius: 10px;
+    animation: youtube-loading 1.5s infinite ease-in-out;
+}
+
+@keyframes youtube-loading {
+    0% {
+        left: -30%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.error-overlay {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 60;
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.error-overlay .msg {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 24px 32px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.error-overlay button.retry {
+    margin-top: 16px;
+    background: #DC2626;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    min-height: 22px;
+}
+
+.line-num {
+    width: 50px;
+    text-align: right;
+    padding-right: 16px;
+    color: #D1D5DB;
+    /* Very subtle line numbers */
+    user-select: none;
+    font-size: 11px;
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+    /* Cleaner numbers */
+    font-variant-numeric: tabular-nums;
+}
+
+.line-content {
+    flex-grow: 1;
+    padding-left: 8px;
+    padding-right: 12px;
+    white-space: pre-wrap;
+    color: var(--text-primary);
+    word-break: break-all;
+    border-left: 2px solid transparent;
+    /* Placeholder for status bar */
+}
+
+/* Diff Styles */
+.code-row.deletion {
+    background-color: var(--del-bg);
+}
+
+.code-row.deletion .line-content {
+    color: var(--del-text);
+    border-left-color: var(--del-border);
+}
+
+.code-row.addition {
+    background-color: var(--add-bg);
+}
+
+.code-row.addition .line-content {
+    color: var(--add-text);
+    border-left-color: var(--add-border);
+}
+
+.code-row.spacer {
+    /* Striped pattern for empty space */
+    background-image: repeating-linear-gradient(-45deg,
+            #FAFAFA,
+            #FAFAFA 4px,
+            #F3F4F6 4px,
+            #F3F4F6 8px);
+}
+
+/* --- Floating Actions (Styled like tags) --- */
+.floating-actions {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+    pointer-events: none;
+    padding: 8px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.action-btn {
+    pointer-events: auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    /* Circle shape */
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: white;
+}
+
+/* Reject: Red Theme (Deep-tech) */
+.btn-reject {
+    background-color: var(--btn-reject-bg);
+    color: var(--btn-reject-text);
+    border-color: var(--btn-reject-border);
+}
+
+.btn-reject:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+    background-color: #FEE2E2;
+}
+
+/* Accept: Blue Theme (Custom) */
+.btn-accept {
+    background-color: var(--btn-accept-bg);
+    color: var(--btn-accept-text);
+    border-color: var(--btn-accept-border);
+}
+
+.btn-accept:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    background-color: #DBEAFE;
+}
+
+/* --- Overlay States --- */
+.loading-overlay {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.youtube-loader {
+    position: relative;
+    width: 200px;
+    height: 4px;
+    background-color: #E5E7EB;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.youtube-loader::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    background-color: #3B82F6;
+    border-radius: 10px;
+    animation: youtube-loading 1.5s infinite ease-in-out;
+}
+
+@keyframes youtube-loading {
+    0% {
+        left: -30%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.error-overlay {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 60;
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.error-overlay .msg {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 24px 32px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.error-overlay button.retry {
+    margin-top: 16px;
+    background: #DC2626;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.error-overlay button.retry:hover {
+    opacity: 0.9;
+}
+
+/* Shimmer Effect for Error State */
+.scanner-transparent {
+    background: rgba(255, 255, 255, 0.05);
+    background-image: linear-gradient(110deg,
+            rgba(255, 255, 255, 0) 5%,
+            rgba(255, 255, 255, 0.1) 20%,
+            rgba(59, 130, 246, 0.2) 40%,
+            rgba(59, 130, 246, 0.2) 60%,
+            rgba(255, 255, 255, 0.1) 80%,
+            rgba(255, 255, 255, 0) 95%);
+    background-size: 200% 100%;
+    animation: shine-scanner 3s ease-in-out infinite;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes shine-scanner {
+    0% {
+        background-position-x: 200%;
+    }
+
+    50% {
+        background-position-x: -200%;
+    }
+
+    100% {
+        background-position-x: 200%;
+    }
+}
+
+.shimmer-box {
+    height: 80px;
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.shimmer-line {
+    height: 16px;
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}

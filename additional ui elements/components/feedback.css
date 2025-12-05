@@ -1,0 +1,238 @@
+/* Basic Page Reset */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* 1. The Card Container */
+.card {
+    position: relative;
+    width: 400px;
+    height: 260px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e4e4e7;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+
+    /* Card Entrance */
+    animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.card:hover {
+    border-color: #d4d4d8;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    z-index: 20;
+    opacity: 0.4;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: rotate(90deg);
+}
+
+.close-icon {
+    width: 18px;
+    height: 18px;
+    stroke: #71717a;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+/* 2. The Rays (Breathing Animation) */
+.glow-rays {
+    position: absolute;
+    z-index: 1;
+    top: -140px;
+    left: 50%;
+    /* Translation is handled in keyframes */
+    width: 600px;
+    height: 400px;
+    background: conic-gradient(from 180deg at 50% 50%,
+            #ffffff 120deg,
+            #ecfccb 140deg,
+            #bef264 160deg,
+            #84cc16 180deg,
+            #bef264 200deg,
+            #ecfccb 220deg,
+            #ffffff 240deg);
+    filter: blur(55px);
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    /* Scales from center */
+
+    /* 
+               BREATHING ANIMATION:
+               6s duration = slow, deep breath.
+               infinite alternate = goes In -> Out -> In -> Out.
+            */
+    animation: deep-breathe 6s ease-in-out infinite alternate;
+}
+
+/* 3. The Top Glow (Syncs with Rays) */
+.glow-top {
+    position: absolute;
+    z-index: 2;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(132, 204, 22, 0.4) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+
+    /* Syncs exactly with the rays */
+    animation: deep-breathe-opacity 6s ease-in-out infinite alternate;
+}
+
+/* 4. Form Content */
+.content-form {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #1a2e05;
+    pointer-events: none;
+}
+
+.custom-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #3f3f46;
+    line-height: 1.5;
+    padding: 0;
+    margin: 0;
+    transition: color 0.2s;
+}
+
+.custom-input::placeholder {
+    color: #71717a;
+    transition: color 0.2s;
+}
+
+.custom-input:focus {
+    color: #000;
+}
+
+.submit-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #18181b;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.6;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .arrow-icon,
+.custom-input:focus~.title-row .submit-btn .arrow-icon {
+    transform: translateX(4px);
+    opacity: 1;
+    stroke: #3f6212;
+}
+
+/* --- KEYFRAMES --- */
+
+/* 
+           KEYFRAME: deep-breathe
+           - Starts at normal size (scale 1.0)
+           - Grows significantly to scale 1.5 (Inhale)
+           - Increases opacity to look "fuller"
+        */
+@keyframes deep-breathe {
+    0% {
+        transform: translateX(-50%) scale(1.0);
+        opacity: 0.6;
+        /* Dimmer when exhaled */
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1.6);
+        /* Big expansion */
+        opacity: 0.95;
+        /* Brighter when inhaled */
+    }
+}
+
+/* Helper for the top spot to pulse brightness */
+@keyframes deep-breathe-opacity {
+    0% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+}
+
+/* Entrance */
+@keyframes floatUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

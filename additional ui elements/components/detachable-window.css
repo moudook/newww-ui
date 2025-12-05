@@ -1,0 +1,178 @@
+body {
+    font-family: 'Inter', sans-serif;
+    width: 520px;
+    min-width: 520px;
+    max-width: 520px;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Panel Animation */
+.panel-hidden {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    pointer-events: none;
+    height: 0;
+}
+
+.panel-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    height: auto;
+}
+
+/* Recording status indicator */
+.recording-status {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    transition: all 0.3s ease;
+}
+
+.recording-status.connecting {
+    background-color: #fbbf24;
+    animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+.recording-status.connected {
+    background-color: #10b981;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.recording-status.error {
+    background-color: #ef4444;
+}
+
+.recording-status.disconnected {
+    background-color: #6b7280;
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+/* Audio Waveform Animation */
+@keyframes sound {
+    0% {
+        height: 4px;
+    }
+
+    50% {
+        height: 70%;
+    }
+
+    100% {
+        height: 4px;
+    }
+}
+
+.bar {
+    width: 3px;
+    background-color: #10b981;
+    border-radius: 99px;
+    animation: sound 0ms -800ms linear infinite alternate;
+    height: 4px;
+}
+
+.mic-active .bar {
+    animation-duration: 400ms;
+}
+
+.mic-muted .bar {
+    height: 3px;
+    background-color: #ef4444;
+    animation: none;
+    opacity: 0.5;
+}
+
+/* Fade in effect */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Shimmer Effect for Error State */
+.scanner-transparent {
+    background: rgba(255, 255, 255, 0.05);
+    background-image: linear-gradient(110deg,
+            rgba(255, 255, 255, 0) 5%,
+            rgba(255, 255, 255, 0.1) 20%,
+            rgba(131, 236, 255, 0.2) 40%,
+            rgba(131, 236, 255, 0.2) 60%,
+            rgba(255, 255, 255, 0.1) 80%,
+            rgba(255, 255, 255, 0) 95%);
+    background-size: 200% 100%;
+    animation: shine-scanner 3s ease-in-out infinite;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes shine-scanner {
+    0% {
+        background-position-x: 200%;
+    }
+
+    50% {
+        background-position-x: -200%;
+    }
+
+    100% {
+        background-position-x: 200%;
+    }
+}
+
+.shimmer-box {
+    height: 80px;
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.shimmer-line {
+    height: 16px;
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}

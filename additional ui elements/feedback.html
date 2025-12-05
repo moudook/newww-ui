@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Gradient Breathing Animation</title>
+    <!-- Component Styles -->
+    <link rel="stylesheet" href="components/feedback.css">
+
+</head>
+
+<body>
+
+    <div class="card">
+        <!-- Visual Effects -->
+        <div class="glow-rays"></div>
+        <div class="glow-top"></div>
+
+        <!-- Close Button -->
+        <button class="close-btn" aria-label="Close">
+            <svg class="close-icon" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- The Form -->
+        <form class="content-form" id="heroForm">
+            <div class="title-row">
+                <h2>Feedback</h2>
+                <button type="submit" class="submit-btn" aria-label="Submit">
+                    <svg class="arrow-icon" viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <input type="text" class="custom-input" placeholder="Reason for choosing" required autocomplete="off">
+        </form>
+    </div>
+
+    <!-- Component Scripts -->
+    <script src="components/feedback.js"></script>
+
+</body>
+
+</html>

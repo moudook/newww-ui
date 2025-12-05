@@ -1,0 +1,84 @@
+/* Layout basics */
+body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 20px;
+}
+
+h3 {
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.card {
+    background: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(189, 189, 189, 0.1);
+    margin-bottom: 40px;
+}
+
+.box {
+    height: 100px;
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.line {
+    height: 16px;
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.line.short {
+    width: 60%;
+}
+
+/* =========================================
+   STYLE 3: SCI-FI SCANNER (The "Cool" One)
+   ========================================= */
+.card.dark-mode {
+    background: #ffffff;
+    /* Dark card for contrast */
+}
+
+.scanner {
+    background: #d6d6d6;
+    /* A bright green laser line */
+    background-image: linear-gradient(110deg,
+            #d5e9ec 5%,
+            #b7d9df 20%,
+            /* Light Indigo */
+            #83ecff 40%,
+            /* Primary Indigo */
+            #83ecff 60%,
+            /* Dark Indigo */
+            #a4d7e0 80%,
+            /* Light Indigo */
+            #d5e9ec 95%);
+    background-size: 200% 100%;
+    animation: shine-scanner 3s ease-in-out infinite;
+    /* ease-in-out makes it look robotic */
+}
+
+@keyframes shine-scanner {
+    0% {
+        background-position-x: 200%;
+    }
+
+    50% {
+        background-position-x: -200%;
+    }
+
+    100% {
+        background-position-x: 200%;
+    }
+
+    /* Bounces back and forth */
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+    <title>Form Builder</title>
+
+    <!-- FONTS: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Component Styles -->
+    <link rel="stylesheet" href="components/forms.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Investment Preferences</h1>
+            <p>Select your domain preferences</p>
+        </div>
+
+        <!-- Controls - Back button removed, navigation handled by company logo in sidebar -->
+        <div class="sticky-toolbar">
+            <button class="btn" id="modeToggle">Edit Layout</button>
+            <div id="editActions" style="display: none; gap: 8px;">
+                <button class="btn primary" id="addBlockBtn">+ Add Block</button>
+                <button class="btn" id="saveLayoutBtn">Save</button>
+            </div>
+        </div>
+
+        <form id="mainForm" novalidate>
+            <div id="form-body"></div>
+            <button type="submit" class="submit-btn">Continue</button>
+        </form>
+
+        <div id="success-msg">
+            <div style="font-size: 48px; color: #10B981; margin-bottom: 16px;">✦</div>
+            <h2 style="margin:0;">Preferences Saved</h2>
+            <p style="color:var(--secondary); margin-top:8px;">We have updated your profile.</p>
+            <button class="btn" id="returnBtn" style="margin-top:24px;">Return</button>
+        </div>
+
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <!-- Component Scripts -->
+    <script src="components/forms.js"></script>
+
+</body>
+
+</html>
